@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YONO SBI Redesign</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+
+<body>
+
+<main class="phone">
+
+    <!-- SPLASH SCREEN -->
+
+    <section id="splash" class="screen splash">
+
+        <div class="logo">
+            yono
+            <span><b class="sbi"></b>SBI</span>
+        </div>
+
+    </section>
+
+
+    <!-- LOGIN SCREEN -->
+
+    <section id="login" class="screen" hidden>
+
+        <header class="login-head">
+
+            <div class="status">
+
+                <span class="clock">8:09</span>
+
+                <span>
+                    5G ▴
+                    <i data-lucide="signal"></i>
+                    <i data-lucide="battery"></i>
+                    38%
+                </span>
+
+            </div>
+
+            <div class="hello">
+
+                <span>Hello<br>Mehak</span>
+
+                <button data-action="Locate Us">
+                    <i data-lucide="map-pin"></i>
+                    Locate Us
+                </button>
+
+            </div>
+
+            <div class="logo">
+                yono
+                <span><b class="sbi"></b>SBI</span>
+            </div>
+
+            <div class="welcome">Welcome</div>
+
+        </header>
+
+
+        <!-- SECURE LOGIN CARD -->
+
+        <div class="login-card">
+
+            <h2>Secure login</h2>
+
+            <div class="finger">
+                <i data-lucide="fingerprint"></i>
+            </div>
+
+            <button class="outline" data-action="Fingerprint">
+                Login with Fingerprint
+            </button>
+
+            <button class="primary" data-action="MPIN">
+                Login with MPIN
+            </button>
+
+            <button class="muted trouble" data-action="Help">
+                Trouble logging in?
+            </button>
+
+        </div>
+
+
+        <div class="remember">
+
+            <label>
+                <input id="remember" type="checkbox">
+                Remember
+            </label>
+
+            <button data-action="Forgot MPIN">
+                Forgot MPIN?
+            </button>
+
+        </div>
+
+
+        <div class="login-spacer"></div>
+
+
+        <!-- PRIVACY LINKS -->
+
+        <div class="privacy">
+
+            <button data-action="Secure Banking">
+                Secure Banking
+            </button>
+
+            |
+
+            <button data-action="Privacy Policy">
+                Privacy Policy
+            </button>
+
+        </div>
+
+
+        <!-- LOGIN BOTTOM NAVIGATION -->
+
+        <nav class="bottom">
+
+            <button data-action="Contact Us">
+                <i data-lucide="headphones"></i>
+                Contact Us
+            </button>
+
+            <button data-action="Help">
+                <i data-lucide="circle-help"></i>
+                Help
+            </button>
+
+            <button data-action="Menu">
+                <i data-lucide="ellipsis"></i>
+                Menu
+            </button>
+
+        </nav>
+
+        <div class="gesture"></div>
+
+    </section>
+
+
+    <!-- DASHBOARD SCREEN -->
+
+    <section id="dashboard" class="screen" hidden>
+
+        <header class="dash-head">
+
+            <div class="status">
+
+                <span class="clock">8:09</span>
+
+                <span>
+                    5G ▴
+                    <i data-lucide="signal"></i>
+                    <i data-lucide="battery"></i>
+                    38%
+                </span>
+
+            </div>
+
+
+            <!-- PROFILE HEADER -->
+
+            <div class="profile">
+
+                <div class="avatar">M</div>
+
+                <div class="greeting">
+                    Good morning,
+                    <strong>Mehak</strong>
+                </div>
+
+                <button data-action="Search" aria-label="Search">
+                    <i data-lucide="search"></i>
+                </button>
+
+                <button data-action="Notifications" aria-label="Notifications">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <button data-action="Sign Off" aria-label="Sign Off">
+                    <i data-lucide="log-out"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- BALANCE CARD -->
+
+        <article class="balance-card">
+
+            <div class="balance-label">
+
+                Total available balance
+
+                <b class="sbi"></b>
+
+            </div>
+
+            <div class="balance-row">
+
+                <strong id="balance">₹••••••</strong>
+
+                <button data-action="Reveal" aria-label="Show or hide balance">
+
+                    <i id="eye" data-lucide="eye-off"></i>
+
+                </button>
+
+            </div>
+
+            <p>Savings account ••4561</p>
+
+            <div class="balance-links">
+
+                <button data-action="History">
+                    View transactions
+                </button>
+
+                <button data-action="Accounts">
+                    All accounts &gt;
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <div class="dash-content">
+
+            <!-- QUICK PAYMENTS -->
+
+            <div class="heading">
+
+                <h2>Quick Payments</h2>
+
+                <button data-action="All Payments">
+                    view all &gt;
+                </button>
+
+            </div>
+
+            <div class="grid" id="payments"></div>
+
+
+            <!-- RECENT PAYMENTS -->
+
+            <div class="heading">
+
+                <h2>Recent Payments</h2>
+
+                <button data-action="History">
+                    view all &gt;
+                </button>
+
+            </div>
+
+            <div class="grid" id="recent"></div>
+
+
+            <!-- BANKING SERVICES -->
+
+            <div class="heading">
+
+                <h2>Banking Services</h2>
+
+                <button data-action="All Services">
+                    view all &gt;
+                </button>
+
+            </div>
+
+            <div class="grid services" id="services"></div>
+
+
+            <!-- BOTTOM SCAN QR BUTTON -->
+
+            <button class="scan primary" data-action="Scan QR">
+
+                <i data-lucide="scan-qr-code"></i>
+
+                Scan QR
+
+            </button>
+
+        </div>
+
+        <div class="gesture"></div>
+
+    </section>
+
+
+    <!-- POPUP MODAL -->
+
+    <dialog id="modal">
+
+        <button class="close" aria-label="Close" data-action="Close">
+            ×
+        </button>
+
+        <h2 id="title"></h2>
+
+        <div id="content"></div>
+
+    </dialog>
+
+
+    <div class="demo">
+        Independent prototype · Demo only
+    </div>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

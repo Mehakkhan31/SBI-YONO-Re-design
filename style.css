@@ -1,0 +1,767 @@
+
+:root {
+    --ink: #192b3e;
+    --muted: #7b8184;
+    --ice: #d5edf2;
+    --card: #f5f6fa;
+    --blue: #00a9dc;
+
+    --gradient: linear-gradient(
+        180deg,
+        #345fa6,
+        #182e4c
+    );
+
+    --button: linear-gradient(
+        90deg,
+        #172e4b,
+        #345fa6
+    );
+}
+
+
+/* GLOBAL STYLING */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #171717;
+    font-family: Inter, Arial, sans-serif;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #00a9dc;
+    outline-offset: 3px;
+}
+
+svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.9;
+    vertical-align: middle;
+}
+
+.phone {
+    width: min(100%, 402px);
+    position: relative;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.screen {
+    min-height: 874px;
+    display: flex;
+    flex-direction: column;
+}
+
+.screen[hidden] {
+    display: none;
+}
+
+
+/* SPLASH SCREEN */
+
+.splash {
+    background: var(--gradient);
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* YONO SBI LOGO */
+
+.logo {
+    color: white;
+    font-size: 43px;
+    line-height: 0.83;
+    font-weight: 700;
+    letter-spacing: -3px;
+    text-align: center;
+}
+
+.logo span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+.sbi {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: var(--blue);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.sbi::before {
+    content: "";
+    position: absolute;
+    left: 40%;
+    top: 40%;
+    width: 20%;
+    height: 20%;
+    border-radius: 50%;
+    background: var(--card);
+}
+
+.sbi::after {
+    content: "";
+    position: absolute;
+    left: 46%;
+    top: 50%;
+    width: 8%;
+    height: 50%;
+    background: var(--card);
+}
+
+.logo .sbi::before,
+.logo .sbi::after {
+    background: #234570;
+}
+
+
+/* STATUS BAR */
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: white;
+    padding: 10px 12px;
+}
+
+.status svg {
+    width: 13px;
+    height: 13px;
+}
+
+
+/* LOGIN SCREEN */
+
+.login-head {
+    height: 356px;
+    background: var(--gradient);
+    color: white;
+    padding: 0 27px;
+}
+
+.hello {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    margin: 24px 0 43px;
+}
+
+.hello button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.welcome {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 500;
+    color: #c5d3e6;
+    margin-top: 45px;
+}
+
+
+/* SECURE LOGIN CARD */
+
+.login-card {
+    position: relative;
+    margin: -55px 27px 0;
+    background: var(--card);
+    border-radius: 30px;
+    padding: 22px 43px 10px;
+    text-align: center;
+    box-shadow: 0 3px 4px #0005;
+}
+
+.login-card h2 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.finger {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: var(--ice);
+    display: grid;
+    place-items: center;
+    margin: 20px auto 23px;
+}
+
+.finger svg {
+    width: 39px;
+    height: 39px;
+    color: #10212c;
+}
+
+
+/* BUTTONS */
+
+.primary,
+.outline {
+    display: block;
+    width: 100%;
+    padding: 13px 8px;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.primary {
+    background: var(--button);
+    color: white;
+}
+
+.outline {
+    border: 1px solid var(--ink);
+    background: white;
+}
+
+.primary:hover {
+    filter: brightness(1.08);
+}
+
+.outline:hover {
+    background: #edf5f8;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.trouble {
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+
+/* REMEMBER AND FORGOT MPIN */
+
+.remember {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 35px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.remember label {
+    display: flex;
+    align-items: center;
+}
+
+.remember input {
+    accent-color: #78898c;
+    margin: 0 3px 0 0;
+}
+
+.login-spacer {
+    flex: 1;
+    min-height: 100px;
+}
+
+
+/* SECURE BANKING AND PRIVACY */
+
+.privacy {
+    text-align: center;
+    font-size: 10px;
+    color: #333;
+    padding: 12px 0 16px;
+}
+
+.privacy button {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
+/* LOGIN BOTTOM NAVIGATION */
+
+.bottom {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #ddd;
+    padding: 8px 0 5px;
+}
+
+.bottom button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.bottom svg {
+    width: 27px;
+    height: 27px;
+    color: var(--ink);
+}
+
+.gesture {
+    width: 102px;
+    height: 4px;
+    border-radius: 4px;
+    background: #92999b;
+    margin: 8px auto 5px;
+}
+
+
+/* DASHBOARD SCREEN */
+
+.dash-head {
+    height: 230px;
+    background: var(--gradient);
+    color: white;
+    padding: 0 23px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--ice);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.greeting {
+    flex: 1;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.greeting strong {
+    display: block;
+    font-size: 22px;
+}
+
+.profile button svg {
+    width: 23px;
+    height: 23px;
+}
+
+#dashboard {
+    background: linear-gradient(
+        180deg,
+        #ffffff 25%,
+        #e6f3f7 100%
+    );
+}
+
+
+/* ACCOUNT BALANCE CARD */
+
+.balance-card {
+    position: relative;
+    margin: -99px 24px 0;
+    padding: 16px 16px 14px;
+    background: var(--card);
+    border: 1px solid #969da1;
+    border-radius: 21px;
+    box-shadow: 0 3px 4px #0004;
+}
+
+.balance-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.balance-row {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    margin: 7px 0 16px;
+}
+
+.balance-row strong {
+    font-size: 28px;
+}
+
+.balance-row button {
+    color: var(--muted);
+}
+
+.balance-card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 19px;
+}
+
+.balance-links {
+    border-top: 1px solid #b6b9bc;
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* DASHBOARD CONTENT */
+
+.dash-content {
+    padding: 24px 21px 0;
+    flex: 1;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 3px 18px;
+}
+
+.heading h2 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.heading button {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* QUICK PAYMENTS AND RECENT PAYMENTS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 3px;
+    margin-bottom: 22px;
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.tile-icon {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 43px;
+    background: var(--ice);
+    border-radius: 50%;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.tile-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.tile-icon.dark {
+    background: var(--ink);
+    color: white;
+}
+
+.tile:hover .tile-icon {
+    filter: brightness(0.95);
+}
+
+
+/* BANKING SERVICES CARD */
+
+.services {
+    border: 1px solid #92999d;
+    border-radius: 21px;
+    background: var(--card);
+    padding: 17px 7px;
+    gap: 18px 4px;
+    box-shadow: 0 4px 5px #0003;
+    margin-bottom: 14px;
+}
+
+.services .tile-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 10px;
+}
+
+.services .tile-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+
+/* BOTTOM SCAN QR BUTTON */
+
+.scan {
+    width: auto;
+    margin: 0 auto 4px;
+    padding: 11px 20px;
+    border-radius: 25px;
+    border: 1px solid #00a9dc;
+    box-shadow: 0 3px 4px #0003;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.scan svg {
+    margin-right: 5px;
+}
+
+
+/* DEMO LABEL */
+
+.demo {
+    text-align: center;
+    font-size: 9px;
+    color: #687680;
+    background: #edf3f5;
+    padding: 3px;
+}
+
+
+/* POPUP MODALS */
+
+dialog {
+    border: 0;
+    border-radius: 20px;
+    width: min(340px, 90vw);
+    padding: 24px;
+    color: var(--ink);
+    box-shadow: 0 10px 50px #0004;
+    max-height: 85dvh;
+    overflow-y: auto;
+}
+
+dialog::backdrop {
+    background: #14263c99;
+}
+
+dialog h2 {
+    font-size: 19px;
+    margin: 0 22px 20px 0;
+}
+
+dialog p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+dialog input,
+dialog select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b7c8d2;
+    border-radius: 9px;
+    margin: 7px 0 15px;
+}
+
+dialog label {
+    font-size: 13px;
+}
+
+dialog .close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    color: var(--muted);
+}
+
+
+/* ERROR MESSAGE */
+
+.error {
+    color: #b42318;
+    font-size: 12px;
+}
+
+
+/* PAYMENT SUCCESSFUL - GREEN TICK */
+
+.success {
+    text-align: center;
+    color: #16803c;
+}
+
+.success svg {
+    width: 65px;
+    height: 65px;
+    stroke-width: 2;
+    animation: successPop 0.4s ease;
+}
+
+@keyframes successPop {
+    from {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.center {
+    text-align: center;
+}
+
+
+/* SERVICE OPTIONS */
+
+.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 13px;
+    background: #edf5f8;
+    border-radius: 8px;
+    margin: 7px 0;
+}
+
+.option:hover {
+    background: var(--ice);
+}
+
+
+/* TRANSACTION HISTORY */
+
+.history {
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+
+/* QR SCANNER */
+
+.scanner {
+    background: #192b3e;
+    color: white;
+    display: grid;
+    place-items: center;
+    height: 190px;
+    border: 2px solid #00a9dc;
+    border-radius: 15px;
+}
+
+.scanner svg {
+    width: 90px;
+    height: 90px;
+}
+
+
+/* PIN VERIFICATION */
+
+.pin {
+    letter-spacing: 8px;
+    text-align: center;
+}
+
+.notice {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 370px) {
+
+    .profile {
+        gap: 7px;
+    }
+
+    .greeting {
+        font-size: 14px;
+    }
+
+    .login-card {
+        padding-inline: 25px;
+    }
+
+    .heading h2 {
+        font-size: 18px;
+    }
+
+    .tile {
+        font-size: 10px;
+    }
+
+    .balance-row {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 402px) {
+
+    .phone {
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .screen {
+        min-height: max(874px, 100dvh);
+    }
+}
